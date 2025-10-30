@@ -1,0 +1,56 @@
+.topper{
+    background-color:#002f47 ;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Ensures the navbar is on top of other content */
+}
+.logot{
+    color: whitesmoke;
+    font-size: 22px;
+    font-weight: 800;
+    font-family:monospace;
+    text-transform: uppercase;
+}
+.logo{
+     border-radius: 5px;
+}
+.navy{
+    color:#ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.navy:hover{
+    color:#ef9ac3 ;
+    transition: 0.5s;
+}
+body{
+    background: #000;
+}
+.thtitle{
+    color: white;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+}
+.thtitle2{
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+}
+.converter-card{
+     background-color:#000000 ;
+     border: 2px solid #002f47;
+}
+.block{
+    color: #ffffff;
+}
+#px-input,#viewport-input,#vw-output{
+    background-color: #000;
+    border: none;
+    border-bottom: 2px solid #002f47;
+    border-radius: 0px;
+}
+footer{
+    background: #000;
+}

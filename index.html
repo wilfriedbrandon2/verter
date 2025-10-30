@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verter237 by System237</title>
+    <meta name="description" content="Convert pixels to viewport width units (vw) for responsive web design. Free online tool by System237.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+     <link rel="icon" href="img/verter.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        secondary: "#1e40af",
+                        accent: "#10b981"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .converter-card {
+            transition: all 0.3s ease;
+        }
+        .converter-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="topper">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="w-10 h-10  rounded-lg flex items-center justify-center mr-3">
+                        <!-- <span class="text-white font-bold text-lg">V</span> -->
+                         <img src="img/verter.jpg" alt="" class="logo">
+                    </div>
+                    <div>
+                        <h1 class="logot">Verter</h1>
+                    </div>
+                </div>
+                
+                <nav class="flex space-x-6">
+                    <a href="#" class="navy">PX to VW</a>
+                    <a href="#" class="navy" onclick="event.preventDefault(); showOtherTools()">Other Tools</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Converter -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Hero Section -->
+            <div class="text-center mb-12">
+                <h1 class="thtitle">PX to VW Converter</h1>
+                <p class="thtitle2">
+                    Convert pixel values to viewport width units for responsive web design
+                </p>
+            </div>
+
+            <!-- Converter Card -->
+            <div class="converter-card  rounded-2xl shadow-lg p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Input Section -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-ruler-horizontal text-blue-600 mr-2"></i>
+                                Pixel Value (PX)
+                            </label>
+                            <input 
+                                type="number" 
+                                id="px-input" 
+                                class="w-full p-4 border  text-2xl font-semibold text-blue-800"
+                                placeholder="Enter pixels"
+                                min="0"
+                                step="1"
+                                oninput="convertPXtoVW()"
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-desktop text-green-600 mr-2"></i>
+                                Viewport Width (PX)
+                            </label>
+                            <input 
+                                type="number" 
+                                id="viewport-input" 
+                                class="w-full p-4 border border-gray-300 rounded-xl text-2xl font-semibold text-gray-800 focus:ring-2 focus:ring-green-500 focus:border-green-500 transition duration-300"
+                                placeholder="Default: 1920"
+                                value="1920"
+                                min="1"
+                                step="1"
+                                oninput="convertPXtoVW()"
+                            >
+                            <p class="text-sm text-gray-500 mt-2">
+                                The viewport width in pixels (common values: 1920, 1366, 1024, 768, 375)
+                            </p>
+                        </div>
+
+                        <div class="flex space-x-4">
+                            <button onclick="convertPXtoVW()" class="flex-1 bg-blue-600 text-white py-4 rounded-xl font-semibold hover:bg-blue-700 transition duration-300 flex items-center justify-center">
+                                <i class="fas fa-sync-alt mr-2"></i>
+                                Convert
+                            </button>
+                            <button onclick="clearAll()" class="flex-1 bg-pink-600 text-white py-4 rounded-xl font-semibold hover:bg-gray-700 transition duration-300 flex items-center justify-center">
+                                <i class="fas fa-eraser mr-2"></i>
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Section -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-calculator text-purple-600 mr-2"></i>
+                                VW Result
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="text" 
+                                    id="vw-output" 
+                                    class="w-full p-4 border border-gray-300 rounded-xl text-2xl font-semibold text-gray-800 bg-gray-50"
+                                    readonly
+                                >
+                                <button 
+                                    onclick="copyToClipboard('vw-output')" 
+                                    class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-gray-200 hover:bg-gray-300 p-2 rounded-lg transition duration-300"
+                                    title="Copy to clipboard"
+                                >
+                                    <i class="fas fa-copy text-blue-600"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                <i class="fas fa-code text-orange-600 mr-2"></i>
+                                CSS Code
+                            </label>
+                            <div class="relative">
+                                <textarea 
+                                    id="css-output" 
+                                    class="w-full h-32 p-4 border border-gray-300 rounded-xl font-mono text-sm bg-blue-50 resize-none"
+                                    readonly
+                                ></textarea>
+                                <button 
+                                    onclick="copyToClipboard('css-output')" 
+                                    class="absolute right-3 top-3 bg-gray-200 hover:bg-gray-300 p-2 rounded-lg transition duration-300"
+                                    title="Copy to clipboard"
+                                >
+                                    <i class="fas fa-copy text-blue-600"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Formula Display -->
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2 flex items-center">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Conversion Formula
+                            </h4>
+                            <p class="text-sm text-blue-700 font-mono">
+                                vw = (pixel_value / viewport_width) * 100
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Examples Section -->
+            <div class="mt-12">
+                <h2 class="thtitle">Common Conversions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-gray-800">1920px Viewport</div>
+                            <div class="text-sm text-gray-600 mt-2">16px = 0.833vw</div>
+                            <div class="text-sm text-gray-600">32px = 1.667vw</div>
+                            <div class="text-sm text-gray-600">64px = 3.333vw</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-gray-800">1366px Viewport</div>
+                            <div class="text-sm text-gray-600 mt-2">16px = 1.171vw</div>
+                            <div class="text-sm text-gray-600">32px = 2.342vw</div>
+                            <div class="text-sm text-gray-600">64px = 4.685vw</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+                        <div class="text-center">
+                            <div class="text-lg font-semibold text-gray-800">375px Viewport</div>
+                            <div class="text-sm text-gray-600 mt-2">16px = 4.267vw</div>
+                            <div class="text-sm text-gray-600">32px = 8.533vw</div>
+                            <div class="text-sm text-gray-600">64px = 17.067vw</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Information Section -->
+            <div class="mt-12 bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">About PX to VW Conversion</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                            What is VW?
+                        </h3>
+                        <p class="text-gray-600 mb-4">
+                            VW (Viewport Width) is a CSS unit that represents 1% of the viewport's width. 
+                            It's perfect for creating responsive designs that scale with the screen size.
+                        </p>
+                        <p class="text-gray-600">
+                            Unlike pixels, VW units are relative to the viewport, making them ideal for 
+                            responsive typography, spacing, and layout elements.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                            <i class="fas fa-tachometer-alt text-green-500 mr-2"></i>
+                            Why Use VW?
+                        </h3>
+                        <ul class="text-gray-600 space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>Perfect for responsive design</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>Scales with screen size</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>Reduces media query usage</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                <span>Ideal for fluid typography</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-white py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                          <div class="w-10 h-10  rounded-lg flex items-center justify-center mr-3">
+                        <!-- <span class="text-white font-bold text-lg">V</span> -->
+                         <img src="img/verter.jpg" alt="" class="logo">
+                    </div>
+                    <div>
+                        <h1 class="logot">Verter</h1>
+                    </div>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fas fa-tools mr-2"></i>Tools
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300" onclick="event.preventDefault(); showContact()">
+                        <i class="fas fa-envelope mr-2"></i>Contact
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Verter237. All rights reserved. developed by system237</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Other Tools Modal -->
+    <div id="other-tools-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[80vh] overflow-hidden">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 class="text-2xl font-bold text-gray-800">More Tools</h3>
+                <button onclick="closeOtherTools()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <p class="text-gray-600 mb-6 text-center">More conversion tools coming soon!</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                        <i class="fas fa-exchange-alt text-blue-600 text-2xl mb-2"></i>
+                        <div class="font-semibold text-gray-800">PX to REM</div>
+                        <div class="text-sm text-gray-600">Coming Soon</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                        <i class="fas fa-exchange-alt text-green-600 text-2xl mb-2"></i>
+                        <div class="font-semibold text-gray-800">PX to EM</div>
+                        <div class="text-sm text-gray-600">Coming Soon</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                        <i class="fas fa-exchange-alt text-purple-600 text-2xl mb-2"></i>
+                        <div class="font-semibold text-gray-800">VW to PX</div>
+                        <div class="text-sm text-gray-600">Coming Soon</div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4 text-center border border-gray-200">
+                        <i class="fas fa-exchange-alt text-orange-600 text-2xl mb-2"></i>
+                        <div class="font-semibold text-gray-800">REM to PX</div>
+                        <div class="text-sm text-gray-600">Coming Soon</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 class="text-2xl font-bold text-gray-800">Contact Us</h3>
+                <button onclick="closeContact()" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-600 mb-4">Have questions or suggestions? We'd love to hear from you!</p>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <i class="fas fa-phone text-blue-600 mr-3"></i>
+                        <span class="text-gray-800">+237652528534 / +3763154864</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-blue-600 mr-3"></i>
+                        <span class="text-gray-800">system237@vgmail.com</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fab fa-github text-gray-800 mr-3"></i>
+                        <span class="text-gray-800">github.com/system237</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Main conversion function
+        function convertPXtoVW() {
+            const pxValue = parseFloat(document.getElementById('px-input').value);
+            const viewportWidth = parseFloat(document.getElementById('viewport-input').value);
+            
+            if (isNaN(pxValue) || isNaN(viewportWidth) || viewportWidth <= 0) {
+                document.getElementById('vw-output').value = '';
+                document.getElementById('css-output').value = '';
+                return;
+            }
+            
+            // Calculate VW value
+            const vwValue = (pxValue / viewportWidth) * 100;
+            const roundedVW = Math.round(vwValue * 1000) / 1000; // Round to 3 decimal places
+            
+            // Update output fields
+            document.getElementById('vw-output').value = `${roundedVW}vw`;
+            
+            // Generate CSS code
+            const cssCode = `/* PX to VW Conversion */
+.element {
+    width: ${roundedVW}vw;  /* ${pxValue}px converted to vw */
+    /* Based on ${viewportWidth}px viewport width */
+}`;
+            
+            document.getElementById('css-output').value = cssCode;
+        }
+
+        // Clear all inputs
+        function clearAll() {
+            document.getElementById('px-input').value = '';
+            document.getElementById('viewport-input').value = '1920';
+            document.getElementById('vw-output').value = '';
+            document.getElementById('css-output').value = '';
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            element.select();
+            element.setSelectionRange(0, 99999); // For mobile devices
+            document.execCommand('copy');
+            
+            // Show temporary feedback
+            const button = element.parentElement.querySelector('button');
+            const originalIcon = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check text-green-500"></i>';
+            setTimeout(() => {
+                button.innerHTML = originalIcon;
+            }, 2000);
+        }
+
+        // Modal functions
+        function showOtherTools() {
+            document.getElementById('other-tools-modal').classList.remove('hidden');
+        }
+
+        function closeOtherTools() {
+            document.getElementById('other-tools-modal').classList.add('hidden');
+        }
+
+        function showContact() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+
+        function closeContact() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        // Auto-convert on page load for demo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set a demo value
+            document.getElementById('px-input').value = '16';
+            convertPXtoVW();
+        });
+
+        // Close modals on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeOtherTools();
+                closeContact();
+            }
+        });
+
+        // Close modals when clicking outside
+        document.getElementById('other-tools-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeOtherTools();
+            }
+        });
+
+        document.getElementById('contact-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContact();
+            }
+        });
+    </script>
+</body>
+</html>
